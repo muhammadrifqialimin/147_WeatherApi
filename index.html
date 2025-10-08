@@ -12,10 +12,19 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    CUACA :
-    <p id="lokasi"></p>
+    <h2>Cuaca</h2>
+    <label>Lokasi:</label>
+    <input type="text" id="inputLokasi" placeholder="Masukkan nama kota" />
+    <button id="btnGet">GET</button>
     <hr />
-    <div id="tampilan"></div>
+    <div id="hasil">
+      <p>Negara: <span id="negara"></span></p>
+      <p>Provinsi: <span id="provinsi"></span></p>
+      <p>Kecamatan: <span id="kecamatan"></span></p>
+      <p>Suhu: <span id="suhu"></span> °C</p>
+      <p>Longitude: <span id="longitude"></span></p>
+      <p>Latitude: <span id="latitude"></span></p>
+    </div>
     <script>
       const urlapi =
         "http://api.weatherapi.com/v1/current.json?key=d46c16c715f348598d063944250810&q=Yogyakarta&aqi=no";
