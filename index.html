@@ -25,24 +25,30 @@
       <p>Longitude: <span id="longitude"></span></p>
       <p>Latitude: <span id="latitude"></span></p>
     </div>
+
     <script>
-      const urlapi =
-        "http://api.weatherapi.com/v1/current.json?key=d46c16c715f348598d063944250810&q=Yogyakarta&aqi=no";
-      $.ajax({
-        url: urlapi,
-        method: "GET",
-        success: function (data) {
-          console.log(data);
-          const v = document.getElementById("tampilan");
-          const l = document.getElementById("lokasi");
-          let suhu = data.current.temp_c;
-          let lokasi = data.location.name;
-          v.innerHTML = suhu;
-          l.innerHTML = lokasi;
-        },
-        fail: function (error) {
-          console.log(error);
-        },
+      $("#btnGet").click(function () {
+        const lokasi = $("#inputLokasi").val();
+        const urlapi = `http://api.weatherapi.com/v1/current.json?key=d46c16c715f348598d063944250810&q=${lokasi}&aqi=no`;
+
+        $.ajax({
+          url: urlapi,
+          method: "GET",
+          success: function (data) {
+            console.log(data);
+
+            $("#negara").text(data.location.country);
+            $("#provinsi").text(data.location.region);
+            $("#kecamatan").text(data.location.name);
+            $("#suhu").text(data.current.temp_c);
+            $("#longitude").text(data.location.lon);
+            $("#latitude").text(data.location.lat);
+          },
+          error: function (err) {
+            alert("Lokasi tidak ditemukan!");
+            console.log(err);
+          },
+        });
       });
     </script>
   </body>
