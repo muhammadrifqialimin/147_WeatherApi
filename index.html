@@ -1,44 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cuaca</title>
-    <img id="ikon" src="" alt="Ikon Cuaca" width="80" />
-  </head>
-  <body>
+
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
       integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <h2>Cuaca</h2>
-    <label>Lokasi:</label>
-    <input type="text" id="inputLokasi" placeholder="Masukkan nama kota" />
-    <button id="btnGet">GET</button>
-    <hr />
-    <div id="hasil">
-      <p>Negara: <span id="negara"></span></p>
-      <p>Provinsi: <span id="provinsi"></span></p>
-      <p>Kecamatan: <span id="kecamatan"></span></p>
-      <p>Suhu: <span id="suhu"></span> °C</p>
-      <p>Longitude: <span id="longitude"></span></p>
-      <p>Latitude: <span id="latitude"></span></p>
-      <p>Waktu Lokal: <span id="waktu">-</span></p>
-      <p>Kondisi: <span id="kondisi">-</span></p>
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #89f7fe, #66a6ff);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+      }
+
+      .card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.2);
+        width: 340px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .card:hover {
+        transform: scale(1.02);
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.25);
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: 26px;
+        color: #333;
+      }
+
+      label {
+        font-weight: bold;
+        color: #333;
+      }
+
+      input {
+        width: 60%;
+        padding: 8px;
+        margin: 10px 6px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        transition: 0.3s;
+      }
+
+      input:focus {
+        border-color: #66a6ff;
+        outline: none;
+        box-shadow: 0 0 5px rgba(102, 166, 255, 0.5);
+      }
+
+      button {
+        padding: 8px 14px;
+        background-color: #66a6ff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      button:hover {
+        background-color: #5590e3;
+      }
+
+      hr {
+        margin: 20px 0;
+        border: none;
+        height: 1px;
+        background-color: #ddd;
+      }
+
+      #ikon {
+        display: block;
+        margin: 0 auto 15px auto;
+        width: 100px;
+        height: 100px;
+      }
+
+      #hasil p {
+        text-align: left;
+        margin: 6px 0;
+        font-size: 15px;
+        color: #333;
+      }
+
+      #suhu {
+        font-size: 32px;
+        font-weight: bold;
+        color: #0077ff;
+        display: block;
+        margin-top: 10px;
+      }
+
+      #kondisi {
+        text-transform: capitalize;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <img id="ikon" src="" alt="Ikon Cuaca" />
+      <h2>Cuaca</h2>
+      <div>
+        <label>Lokasi:</label>
+        <input type="text" id="inputLokasi" placeholder="Masukkan nama kota" />
+        <button id="btnGet">GET</button>
+      </div>
+
+      <hr />
+
+      <div id="hasil">
+        <p>Negara: <span id="negara">-</span></p>
+        <p>Provinsi: <span id="provinsi">-</span></p>
+        <p>Kecamatan: <span id="kecamatan">-</span></p>
+        <p>Suhu: <span id="suhu">-</span> °C</p>
+        <p>Longitude: <span id="longitude">-</span></p>
+        <p>Latitude: <span id="latitude">-</span></p>
+        <p>Waktu Lokal: <span id="waktu">-</span></p>
+        <p>Kondisi: <span id="kondisi">-</span></p>
+      </div>
     </div>
+
     <script>
       $("#btnGet").click(function () {
         const lokasi = $("#inputLokasi").val();
+        if (!lokasi) {
+          alert("Masukkan nama kota terlebih dahulu!");
+          return;
+        }
+
         const urlapi = `http://api.weatherapi.com/v1/current.json?key=d46c16c715f348598d063944250810&q=${lokasi}&aqi=no`;
 
         $.ajax({
           url: urlapi,
           method: "GET",
           success: function (data) {
-            console.log(data);
-
             $("#negara").text(data.location.country);
             $("#provinsi").text(data.location.region);
             $("#kecamatan").text(data.location.name);
