@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cuaca</title>
+    <p>Kondisi: <span id="kondisi">-</span></p>
+    <img id="ikon" src="" alt="Ikon Cuaca" width="80" />
   </head>
   <body>
     <script
@@ -25,7 +27,6 @@
       <p>Longitude: <span id="longitude"></span></p>
       <p>Latitude: <span id="latitude"></span></p>
     </div>
-
     <script>
       $("#btnGet").click(function () {
         const lokasi = $("#inputLokasi").val();
@@ -43,6 +44,8 @@
             $("#suhu").text(data.current.temp_c);
             $("#longitude").text(data.location.lon);
             $("#latitude").text(data.location.lat);
+            $("#kondisi").text(data.current.condition.text);
+            $("#ikon").attr("src", "https:" + data.current.condition.icon);
           },
           error: function (err) {
             alert("Lokasi tidak ditemukan!");
